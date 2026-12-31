@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy New Year 2027 | Pranshu Yadav</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-void: #05050a;
+            --bg-indigo: #0d0718;
+            --gold: #f5d061;
+            --rose-gold: #f7b2ad;
+            --cyan: #38bdf8;
+            --violet: #a855f7;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 20%, #1a0b2e 0%, var(--bg-indigo) 40%, var(--bg-void) 100%);
+            color: #f8fafc;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            perspective: 1400px;
+        }
+
+        .font-display {
+            font-family: 'Syne', sans-serif;
+        }
+
+        /* Ambient Aurora Orbs */
+        .aurora-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 0;
+            animation: drift 14s ease-in-out infinite alternate;
+        }
+        .orb-1 { width: 42vw; height: 42vw; max-width: 480px; max-height: 480px; background: radial-gradient(circle, rgba(168,85,247,0.7), transparent 70%); top: -10%; left: -8%; }
+        .orb-2 { width: 38vw; height: 38vw; max-width: 440px; max-height: 440px; background: radial-gradient(circle, rgba(56,189,248,0.55), transparent 70%); bottom: -10%; right: -6%; animation-delay: -5s; }
+        .orb-3 { width: 30vw; height: 30vw; max-width: 340px; max-height: 340px; background: radial-gradient(circle, rgba(245,208,97,0.4), transparent 70%); top: 38%; left: 35%; animation-delay: -9s; }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(35px, -25px) scale(1.12); }
+        }
+
+        /* 3D Spatial Scene */
+        .scene-3d {
+            perspective: 1300px;
+            transform-style: preserve-3d;
+        }
+
+        .card-tilt-wrapper {
+            transform-style: preserve-3d;
+            transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .card-tilt-wrapper.is-resetting {
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .card-glass {
+            position: relative;
+            transform-style: preserve-3d;
+            background: linear-gradient(145deg, rgba(20, 14, 38, 0.72) 0%, rgba(10, 8, 22, 0.82) 100%);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow:
+                0 30px 90px rgba(0, 0, 0, 0.8),
+                0 0 50px rgba(168, 85, 247, 0.18),
+                0 0 80px rgba(245, 208, 97, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        /* Dynamic Glare / Sheen Layer */
+        .card-glare {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.2) 0%, rgba(245, 208, 97, 0.08) 28%, transparent 62%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            mix-blend-mode: screen;
+            transform: translateZ(1px);
+        }
+
+        /* 3D Parallax Depth Layers */
+        .z-layer-1 { transform: translateZ(26px); }
+        .z-layer-2 { transform: translateZ(48px); }
+        .z-layer-3 { transform: translateZ(75px); }
+        .z-layer-4 { transform: translateZ(95px); }
+
+        /* 3D Extruded Kinetic "2027" Text */
+        .year-3d {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            background: linear-gradient(120deg, #f5d061 0%, #fff4c2 22%, #f7b2ad 45%, #38bdf8 68%, #f5d061 88%, #fff4c2 100%);
+            background-size: 240% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: kineticShimmer 5s linear infinite, floatY 4.5s ease-in-out infinite;
+            filter:
+                drop-shadow(0 2px 0 rgba(170, 128, 34, 0.9))
+                drop-shadow(0 4px 0 rgba(120, 82, 20, 0.85))
+                drop-shadow(0 6px 0 rgba(70, 40, 18, 0.75))
+                drop-shadow(0 12px 26px rgba(245, 208, 97, 0.35))
+                drop-shadow(0 0 38px rgba(168, 85, 247, 0.28));
+        }
+
+        @keyframes kineticShimmer {
+            to { background-position: 240% center; }
+        }
+
+        @keyframes floatY {
+            0%, 100% { transform: translateZ(75px) translateY(0px); }
+            50% { transform: translateZ(85px) translateY(-8px); }
+        }
+
+        /* Floating Holographic Shards */
+        .holo-shard {
+            position: absolute;
+            pointer-events: none;
+            transform-style: preserve-3d;
+            animation: shardFloat var(--dur) ease-in-out infinite alternate;
+            opacity: 0.85;
+        }
+        @keyframes shardFloat {
+            0% { transform: translateZ(var(--z)) translateY(0) rotate(0deg); }
+            100% { transform: translateZ(calc(var(--z) + 18px)) translateY(-14px) rotate(18deg); }
+        }
+
+        /* Portal Reveal Overlay */
+        #portalOverlay {
+            background: radial-gradient(circle at center, rgba(24, 12, 48, 0.94) 0%, rgba(5, 5, 10, 0.98) 70%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            transition: opacity 0.85s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s;
+        }
+        #portalOverlay.unwrapped {
+            opacity: 0;
+            transform: scale(1.25) rotateX(12deg);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .portal-ring {
+            position: relative;
+            background: conic-gradient(from 0deg, #f5d061, #f7b2ad, #a855f7, #38bdf8, #f5d061);
+            padding: 3px;
+            border-radius: 9999px;
+            animation: ringPulse 2.8s ease-in-out infinite;
+        }
+        @keyframes ringPulse {
+            0%, 100% { box-shadow: 0 0 28px rgba(245, 208, 97, 0.4), 0 0 60px rgba(168, 85, 247, 0.25); transform: scale(1); }
+            50% { box-shadow: 0 0 46px rgba(56, 189, 248, 0.55), 0 0 80px rgba(245, 208, 97, 0.45); transform: scale(1.04); }
+        }
+
+        /* Card Entrance 3D Flip/Zoom */
+        #cardContainer {
+            opacity: 0;
+            transform: translateY(40px) scale(0.84) rotateX(-16deg);
+            transition: opacity 1s ease 0.15s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+        }
+        #cardContainer.revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1) rotateX(0deg);
+        }
+
+        /* Glass Buttons */
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .glass-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(245, 208, 97, 0.55);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 20px rgba(245, 208, 97, 0.2);
+        }
+        .glass-btn:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        .primary-btn {
+            background: linear-gradient(125deg, #f5d061 0%, #f7b2ad 50%, #38bdf8 100%);
+            background-size: 180% auto;
+            color: #090714;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 8px 28px rgba(245, 208, 97, 0.32), 0 0 24px rgba(168, 85, 247, 0.22);
+        }
+        .primary-btn:hover {
+            background-position: right center;
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 34px rgba(56, 189, 248, 0.4), 0 0 30px rgba(245, 208, 97, 0.45);
+        }
+
+        /* Toast */
+        #toast {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- Ambient Cosmic Aurora Glows -->
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+
+    <!-- Fullscreen 3D Starfield Tunnel + Fireworks Canvas -->
+    <canvas id="spatialCanvas" class="fixed inset-0 w-full h-full z-0 cursor-pointer" title="Tap anywhere for fireworks"></canvas>
+
+    <!-- 3D Portal Entrance Overlay -->
+    <div id="portalOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 text-center">
+        <div class="mb-6">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs tracking-[0.28em] uppercase bg-white/5 border border-white/15 text-amber-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-ping"></span>
+                Spatial 3D Edition
+            </span>
+        </div>
+
+        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-3 bg-gradient-to-r from-[#f5d061] via-[#f7b2ad] to-[#38bdf8] bg-clip-text text-transparent">
+            2027 Awaits
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300/90 max-w-sm mb-9 font-light">
+            Warm wishes from <span class="text-[#f5d061] font-medium">Pranshu Yadav</span>
+        </p>
+
+        <button id="unwrapBtn" class="portal-ring cursor-pointer focus:outline-none">
+            <span class="block px-9 py-4 rounded-full bg-[#090714] text-white font-semibold text-sm sm:text-base tracking-widest uppercase flex items-center gap-2.5 hover:bg-[#120d26] transition-colors">
+                <span>Tap to Unwrap 2027</span>
+                <svg class="w-5 h-5 text-[#f5d061]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+            </span>
+        </button>
+    </div>
+
+    <!-- Main 3D Greeting Card -->
+    <main id="cardContainer" class="scene-3d relative z-10 w-full max-w-xl mx-auto my-auto">
+        <!-- Floating Bilingual Toggle (Top Right above card) -->
+        <div class="flex justify-end mb-3 pr-1">
+            <div class="inline-flex p-1 rounded-full bg-white/5 border border-white/15 backdrop-blur-md">
+                <button id="langHinglish" class="px-3.5 py-1 rounded-full text-xs font-medium transition-all bg-[#f5d061] text-[#090714] cursor-pointer">
+                    Hinglish
+                </button>
+                <button id="langEnglish" class="px-3.5 py-1 rounded-full text-xs font-medium transition-all text-slate-300 hover:text-white cursor-pointer">
+                    English
+                </button>
+            </div>
+        </div>
+
+        <!-- Tilt Wrapper -->
+        <div id="tiltWrapper" class="card-tilt-wrapper">
+            <div class="card-glass rounded-[2rem] p-7 sm:p-10 md:p-12 text-center">
+                <!-- Dynamic Cursor Light Glare -->
+                <div id="cardGlare" class="card-glare"></div>
+
+                <!-- Floating Holographic 3D Shards -->
+                <svg class="holo-shard top-6 left-6 w-8 h-8 text-[#f5d061]" style="--z: 45px; --dur: 4.2s;" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+                </svg>
+                <svg class="holo-shard top-10 right-7 w-6 h-6 text-[#38bdf8]" style="--z: 60px; --dur: 5.1s;" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+                </svg>
+                <svg class="holo-shard bottom-16 left-7 w-5 h-5 text-[#f7b2ad]" style="--z: 52px; --dur: 4.8s;" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="12,2 22,12 12,22 2,12"/>
+                </svg>
+                <svg class="holo-shard bottom-20 right-8 w-7 h-7 text-[#a855f7]" style="--z: 40px; --dur: 5.6s;" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+                </svg>
+
+                <!-- Top Frosted Badge (Parallax Layer 1) -->
+                <div class="z-layer-1 mb-5">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-medium tracking-[0.26em] uppercase bg-white/5 border border-white/15 text-[#f7b2ad]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#38bdf8]"></span>
+                        Cosmic Celebration
+                    </span>
+                </div>
+
+                <!-- Main Title (Parallax Layer 2) -->
+                <h1 class="z-layer-2 font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.16em] uppercase text-white/95 mb-1">
+                    HAPPY NEW YEAR
+                </h1>
+
+                <!-- Centerpiece 3D Extruded Kinetic "2027" (Parallax Layer 3) -->
+                <div class="z-layer-3 my-3 sm:my-4 select-none">
+                    <div class="year-3d text-7xl sm:text-8xl md:text-[7.2rem]">
+                        2027
+                    </div>
+                </div>
+
+                <!-- Message Body (Parallax Layer 1) -->
+                <p id="wishMessage" class="z-layer-1 text-sm sm:text-base md:text-lg text-slate-200/90 leading-relaxed font-light max-w-md mx-auto mt-5 mb-7 transition-opacity duration-300">
+                    Aapko aur aapke parivar ko Naye Saal 2027 ki hardik shubhkamnayein! Yeh naya saal aapke jeevan mein khushiyan, sehat, aur nayi kaamyabi lekar aaye.
+                </p>
+
+                <!-- Sender Signature Pill (Parallax Layer 4) -->
+                <div class="z-layer-4 flex justify-center mb-8">
+                    <div class="inline-flex flex-col items-center px-7 py-3 rounded-2xl bg-gradient-to-r from-amber-500/10 via-fuchsia-500/10 to-cyan-500/10 border border-white/15 shadow-lg">
+                        <span id="regardsLabel" class="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-amber-200/80 mb-0.5">
+                            Warm Wishes from
+                        </span>
+                        <span class="font-display text-lg sm:text-xl font-bold bg-gradient-to-r from-[#f5d061] via-[#fff2bd] to-[#f7b2ad] bg-clip-text text-transparent tracking-wide">
+                            Pranshu Yadav
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Interactive Controls (Parallax Layer 2) -->
+                <div class="z-layer-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button id="fireworksBtn" class="primary-btn w-full sm:w-auto px-6 py-3 rounded-full font-semibold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+                        </svg>
+                        <span>Launch 3D Fireworks</span>
+                    </button>
+
+                    <div class="flex w-full sm:w-auto gap-2.5">
+                        <button id="copyBtn" class="glass-btn flex-1 sm:flex-none px-4 py-3 rounded-full text-xs sm:text-sm font-medium text-slate-100 flex items-center justify-center gap-1.5 cursor-pointer">
+                            <svg class="w-4 h-4 text-[#f5d061]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                            <span>Copy</span>
+                        </button>
+
+                        <a id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="glass-btn flex-1 sm:flex-none px-4 py-3 rounded-full text-xs sm:text-sm font-medium text-slate-100 flex items-center justify-center gap-1.5 cursor-pointer">
+                            <svg class="w-4 h-4 text-[#38bdf8]" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.98.58 3.83 1.58 5.39L2.1 22l4.71-1.45a9.97 9.97 0 005.22 1.48c5.53 0 10.03-4.5 10.03-10.03C22.06 6.5 17.56 2 12.03 2zm5.82 14.12c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.14.1-1.84-.12-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.78-.37h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.52-.15.15-.3.3-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+                            </svg>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-center text-[11px] tracking-[0.22em] uppercase text-slate-400/60 mt-5">
+            Move cursor or tilt • Tap background for fireworks
+        </p>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 pointer-events-none z-50 px-5 py-2.5 rounded-full bg-[#120d26]/95 border border-[#f5d061]/50 text-[#f5d061] text-sm font-medium shadow-2xl flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+        <span id="toastText">Copied!</span>
+    </div>
+
+    <script>
+        // --- 1. Bilingual Content & Share Setup ---
+        const messages = {
+            hinglish: {
+                regards: "Warm Wishes from",
+                text: "Aapko aur aapke parivar ko Naye Saal 2027 ki hardik shubhkamnayein! Yeh naya saal aapke jeevan mein khushiyan, sehat, aur nayi kaamyabi lekar aaye."
+            },
+            english: {
+                regards: "Best Wishes from",
+                text: "Wishing you and your family a radiant and prosperous New Year 2027! May this year bring boundless joy, good health, and extraordinary success."
+            }
+        };
+
+        let currentLang = 'hinglish';
+        const wishEl = document.getElementById('wishMessage');
+        const regardsEl = document.getElementById('regardsLabel');
+        const langHinglish = document.getElementById('langHinglish');
+        const langEnglish = document.getElementById('langEnglish');
+        const whatsappBtn = document.getElementById('whatsappBtn');
+
+        function updateWhatsappLink() {
+            const shareText = `✨ HAPPY NEW YEAR 2027! ✨\n\n${messages[currentLang].text}\n\n— Pranshu Yadav`;
+            whatsappBtn.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+        }
+
+        function switchLang(lang) {
+            currentLang = lang;
+            wishEl.style.opacity = '0';
+            setTimeout(() => {
+                wishEl.textContent = messages[lang].text;
+                regardsEl.textContent = messages[lang].regards;
+                wishEl.style.opacity = '1';
+            }, 180);
+
+            if (lang === 'hinglish') {
+                langHinglish.className = "px-3.5 py-1 rounded-full text-xs font-medium transition-all bg-[#f5d061] text-[#090714] cursor-pointer";
+                langEnglish.className = "px-3.5 py-1 rounded-full text-xs font-medium transition-all text-slate-300 hover:text-white cursor-pointer";
+            } else {
+                langEnglish.className = "px-3.5 py-1 rounded-full text-xs font-medium transition-all bg-[#f5d061] text-[#090714] cursor-pointer";
+                langHinglish.className = "px-3.5 py-1 rounded-full text-xs font-medium transition-all text-slate-300 hover:text-white cursor-pointer";
+            }
+            updateWhatsappLink();
+        }
+
+        langHinglish.addEventListener('click', () => switchLang('hinglish'));
+        langEnglish.addEventListener('click', () => switchLang('english'));
+        updateWhatsappLink();
+
+        // --- 2. Interactive 3D Tilt & Dynamic Glare ---
+        const tiltWrapper = document.getElementById('tiltWrapper');
+        const cardGlare = document.getElementById('cardGlare');
+        const MAX_TILT = 13;
+
+        function applyTilt(clientX, clientY) {
+            const rect = tiltWrapper.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            const dx = (clientX - centerX) / (rect.width / 2);
+            const dy = (clientY - centerY) / (rect.height / 2);
+
+            const rotateY = Math.max(-1, Math.min(1, dx)) * MAX_TILT;
+            const rotateX = -Math.max(-1, Math.min(1, dy)) * MAX_TILT;
+
+            tiltWrapper.classList.remove('is-resetting');
+            tiltWrapper.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+            const glareX = ((clientX - rect.left) / rect.width) * 100;
+            const glareY = ((clientY - rect.top) / rect.height) * 100;
+            cardGlare.style.opacity = '1';
+            cardGlare.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.22) 0%, rgba(245,208,97,0.1) 28%, transparent 62%)`;
+        }
+
+        function resetTilt() {
+            tiltWrapper.classList.add('is-resetting');
+            tiltWrapper.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            cardGlare.style.opacity = '0';
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            if (window.innerWidth > 768) applyTilt(e.clientX, e.clientY);
+        });
+        window.addEventListener('mouseleave', resetTilt);
+
+        tiltWrapper.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        tiltWrapper.addEventListener('touchend', resetTilt);
+
+        // --- 3. 3D Starfield Tunnel + Bokeh + Fireworks Canvas ---
+        const canvas = document.getElementById('spatialCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, cx, cy;
+
+        const stars = [];
+        const bokehs = [];
+        const fireworks = [];
+        const particles = [];
+        const confetti = [];
+
+        const palette = ['#f5d061', '#fff2bd', '#f7b2ad', '#a855f7', '#38bdf8', '#ffffff'];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            cx = width / 2;
+            cy = height / 2;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Initialize 3D Starfield Tunnel
+        const STAR_COUNT = window.innerWidth < 640 ? 110 : 180;
+        for (let i = 0; i < STAR_COUNT; i++) {
+            stars.push({
+                x: (Math.random() - 0.5) * width * 1.6,
+                y: (Math.random() - 0.5) * height * 1.6,
+                z: Math.random() * 1200 + 1,
+                speed: Math.random() * 2.2 + 0.8
+            });
+        }
+
+        // Initialize Golden Bokeh Orbs
+        for (let i = 0; i < 18; i++) {
+            bokehs.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 22 + 8,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: -Math.random() * 0.45 - 0.15,
+                alpha: Math.random() * 0.18 + 0.06,
+                color: palette[Math.floor(Math.random() * 3)]
+            });
+        }
+
+        function spawnFirework(tx, ty) {
+            const x = tx !== undefined ? tx : Math.random() * width * 0.78 + width * 0.11;
+            const y = ty !== undefined ? ty : Math.random() * height * 0.42 + 60;
+            const count = window.innerWidth < 640 ? 48 : 80;
+            const mainColor = palette[Math.floor(Math.random() * palette.length)];
+
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+                const speed = Math.random() * 5.8 + 1.4;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: Math.random() * 0.016 + 0.01,
+                    size: Math.random() * 2.6 + 1,
+                    color: Math.random() > 0.3 ? mainColor : palette[Math.floor(Math.random() * palette.length)]
+                });
+            }
+        }
+
+        function launchMegaBurst() {
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => spawnFirework(), i * 160);
+            }
+            for (let i = 0; i < 65; i++) {
+                confetti.push({
+                    x: Math.random() * width,
+                    y: -20 - Math.random() * 120,
+                    w: Math.random() * 8 + 4,
+                    h: Math.random() * 5 + 3,
+                    vx: (Math.random() - 0.5) * 3.5,
+                    vy: Math.random() * 3.2 + 2.2,
+                    rot: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 10,
+                    color: palette[Math.floor(Math.random() * palette.length)]
+                });
+            }
+        }
+
+        canvas.addEventListener('click', (e) => {
+            spawnFirework(e.clientX, e.clientY);
+        });
+
+        function animate() {
+            ctx.fillStyle = 'rgba(5, 5, 10, 0.24)';
+            ctx.fillRect(0, 0, width, height);
+
+            // 1. 3D Starfield Tunnel
+            for (let i = 0; i < stars.length; i++) {
+                const s = stars[i];
+                s.z -= s.speed;
+                if (s.z <= 1) {
+                    s.z = 1200;
+                    s.x = (Math.random() - 0.5) * width * 1.6;
+                    s.y = (Math.random() - 0.5) * height * 1.6;
+                }
+                const k = 320 / s.z;
+                const px = s.x * k + cx;
+                const py = s.y * k + cy;
+                const size = Math.max(0.5, (1 - s.z / 1200) * 2.8);
+                const alpha = Math.min(1, (1 - s.z / 1200) * 1.2);
+
+                if (px >= 0 && px <= width && py >= 0 && py <= height) {
+                    ctx.fillStyle = `rgba(255, 244, 210, ${alpha * 0.85})`;
+                    ctx.beginPath();
+                    ctx.arc(px, py, size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // 2. Floating Bokeh Orbs
+            for (let b of bokehs) {
+                b.x += b.vx;
+                b.y += b.vy;
+                if (b.y < -40) { b.y = height + 40; b.x = Math.random() * width; }
+                ctx.save();
+                ctx.globalAlpha = b.alpha;
+                ctx.fillStyle = b.color;
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Occasional ambient firework
+            if (Math.random() < 0.015) spawnFirework();
+
+            // 3. Firework Particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.vx *= 0.968;
+                p.vy *= 0.968;
+                p.vy += 0.05;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= p.decay;
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // 4. Confetti
+            for (let i = confetti.length - 1; i >= 0; i--) {
+                const c = confetti[i];
+                c.x += c.vx;
+                c.y += c.vy;
+                c.rot += c.rotSpeed;
+                if (c.y > height + 30) {
+                    confetti.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.translate(c.x, c.y);
+                ctx.rotate((c.rot * Math.PI) / 180);
+                ctx.fillStyle = c.color;
+                ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        // --- 4. Reveal & Button Events ---
+        const portalOverlay = document.getElementById('portalOverlay');
+        const unwrapBtn = document.getElementById('unwrapBtn');
+        const cardContainer = document.getElementById('cardContainer');
+        const fireworksBtn = document.getElementById('fireworksBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const toast = document.getElementById('toast');
+        const toastText = document.getElementById('toastText');
+
+        function showToast(msg) {
+            toastText.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2400);
+        }
+
+        unwrapBtn.addEventListener('click', () => {
+            portalOverlay.classList.add('unwrapped');
+            cardContainer.classList.add('revealed');
+            launchMegaBurst();
+        });
+
+        fireworksBtn.addEventListener('click', launchMegaBurst);
+
+        copyBtn.addEventListener('click', () => {
+            const shareText = `✨ HAPPY NEW YEAR 2027! ✨\n\n${messages[currentLang].text}\n\n— Pranshu Yadav`;
+            const ta = document.createElement('textarea');
+            ta.value = shareText;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('New Year wish copied!');
+            } catch (err) {
+                showToast('Ready to share!');
+            }
+            document.body.removeChild(ta);
+        });
+
+        window.onload = function () {
+            animate();
+        };
+    </script>
+</body>
+</html>
